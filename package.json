@@ -1,35 +1,73 @@
 {
-  "name": "@ma7moudattia/flash-console",
-  "version": "1.0.0",
+  "name": "flash-console",
+  "version": "2.0.0",
   "type": "module",
-  "description": "A web-based console application for managing and monitoring various tasks.",
-  "main": "dist/flash-console.umd.js",
-  "module": "dist/flash-console.es.js",
+  "description": "A modern, zero-dependency developer console, logger, debugger, performance monitor, and terminal UI toolkit for Node.js and browsers.",
+  "main": "./dist/flash-console.cjs",
+  "module": "./dist/flash-console.es.js",
+  "types": "./dist/index.d.ts",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/flash-console.es.js",
+      "require": "./dist/flash-console.cjs"
+    },
+    "./package.json": "./package.json"
+  },
   "files": [
-    "dist"
+    "dist",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md"
   ],
+  "engines": {
+    "node": ">=18.0.0"
+  },
   "keywords": [
+    "flash-console",
     "console",
     "logger",
-    "javascript",
+    "logging",
     "debug",
-    "library"
+    "debugger",
+    "performance",
+    "benchmark",
+    "terminal",
+    "cli",
+    "spinner",
+    "progress-bar",
+    "table",
+    "error-handling",
+    "browser",
+    "nodejs",
+    "typescript",
+    "esm",
+    "zero-dependency"
   ],
   "author": "Mahmoud Mostafa",
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git@github.com:M7moudMostafa/Flash-Console.git"
+    "url": "https://github.com/M7moudMostafa/Flash-Console.git"
   },
   "bugs": {
     "url": "https://github.com/M7moudMostafa/Flash-Console/issues"
   },
+  "homepage": "https://github.com/M7moudMostafa/Flash-Console#readme",
   "scripts": {
-    "dev": "vite",
-    "build": "vite build",
-    "preview": "vite preview"
+    "build": "vite build && node scripts/copy-types.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "lint": "eslint src tests scripts",
+    "typecheck": "tsc --noEmit",
+    "check": "npm run lint && npm run typecheck && npm run build && npm test",
+    "prepublishOnly": "npm run check"
   },
   "devDependencies": {
+    "@eslint/js": "^9.22.0",
+    "eslint": "^9.22.0",
+    "globals": "^16.0.0",
+    "typescript": "^5.8.2",
     "vite": "^7.1.2"
   }
 }
